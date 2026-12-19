@@ -253,6 +253,11 @@ describe('OneCLI gateway package', () => {
       },
     });
     expect(withProviderEnv({}, '')).toEqual({});
+    expect(
+      withProviderEnv({ env: { ANTHROPIC_API_KEY: 'placeholder', OTHER: '1' } }, 'https://openrouter.ai/api'),
+    ).toEqual({
+      env: { OTHER: '1', ANTHROPIC_BASE_URL: 'https://openrouter.ai/api', ANTHROPIC_AUTH_TOKEN: 'gateway-managed' },
+    });
     controller.abort();
   });
 

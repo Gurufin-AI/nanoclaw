@@ -113,10 +113,13 @@ export async function stubAccountId(config: ContainerConfig): Promise<string | u
 
 export function withProviderEnv(contribution: OneCLIContribution, baseUrl = anthropicBaseUrl): OneCLIContribution {
   if (!baseUrl) return contribution;
-  return {
-    ...contribution,
-    env: { ...contribution.env, ANTHROPIC_BASE_URL: baseUrl, ANTHROPIC_AUTH_TOKEN: 'gateway-managed' },
+  const env: Record<string, string> = {
+    ...contribution.env,
+    ANTHROPIC_BASE_URL: baseUrl,
+    ANTHROPIC_AUTH_TOKEN: 'gateway-managed',
   };
+  delete env.ANTHROPIC_API_KEY;
+  return { ...contribution, env };
 }
 
 function stopHealthMonitor(): void {
